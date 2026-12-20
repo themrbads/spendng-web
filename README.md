@@ -67,6 +67,10 @@ Set the same `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the host’s en
 
 Preview locally: `npm run preview`
 
+### Keeping Supabase awake
+
+Supabase pauses free projects after about a week of low database activity. `vercel.json` runs `api/keep-alive.js` three times a day to prevent that. It uses the same `VITE_SUPABASE_*` variables as the app, and failures show in the Vercel logs. It can't wake a project that is already paused: click **Resume project** in the Supabase dashboard first.
+
 ## Project structure
 
 ```
